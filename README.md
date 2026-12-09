@@ -8,6 +8,8 @@ Esta é uma **versão de demonstração com dados fictícios**. Os dados ficam s
 
 **English version:** https://melissalopesm.github.io/aulas-marcelo-demo/?lang=en (a demo of a lesson-booking site for an English and Spanish teacher, with a student area and a teacher dashboard; fictional data).
 
+**Estudo de caso / Case study:** [português](case-study/pt-BR.md) · [English](case-study/README.md)
+
 ![Página inicial](capa.png)
 
 ## O que dá para testar
