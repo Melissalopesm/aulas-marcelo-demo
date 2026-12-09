@@ -8,6 +8,17 @@
     del(k) { try { sessionStorage.removeItem(k); } catch (e) { /* sem armazenamento */ } },
   };
 
+  /* ---------- idioma: ?lang=en|pt no endereço, depois a escolha guardada, depois o navegador ---------- */
+  const asked = new URLSearchParams(location.search).get('lang');
+  const saved = store.get('demo-lang');
+  const lang = String(asked || saved || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en')).startsWith('en') ? 'en' : 'pt';
+  if (saved && saved !== lang) { store.del('demo-db'); store.del('book'); } // dados de exemplo são escritos no idioma escolhido
+  store.set('demo-lang', lang);
+  const EN = lang === 'en';
+  const tr = (pt, en) => (EN ? en : pt);
+  window.DEMO_LANG = lang;
+  document.documentElement.lang = EN ? 'en' : 'pt-BR';
+
   /* ---------- dados iniciais (relativos a hoje) ---------- */
   function seed() {
     const todayKey = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -18,9 +29,9 @@
     const created = (off) => new Date(Date.now() + off * 864e5).toISOString();
 
     const lesson_types = [
-      { id: 't-exp', label: 'Aula experimental', minutes: 30, price: 0, active: true, sort: 1 },
-      { id: 't-ind', label: 'Aula individual', minutes: 60, price: 90, active: true, sort: 2 },
-      { id: 't-conv', label: 'Conversação', minutes: 30, price: 50, active: true, sort: 3 },
+      { id: 't-exp', label: tr('Aula experimental', 'Trial lesson'), minutes: 30, price: 0, active: true, sort: 1 },
+      { id: 't-ind', label: tr('Aula individual', 'Private lesson'), minutes: 60, price: 90, active: true, sort: 2 },
+      { id: 't-conv', label: tr('Conversação', 'Conversation'), minutes: 30, price: 50, active: true, sort: 3 },
     ];
     const availability = [];
     [1, 2, 3, 4].forEach((w) => ['08:00', '09:00', '10:00', '18:00', '19:00', '20:00'].forEach((t) => availability.push({ weekday: w, start_time: t + ':00' })));
@@ -29,12 +40,12 @@
 
     const profiles = [
       { id: 'u-prof', full_name: 'Prof. Marcelo', phone: '', role: 'teacher', level: '', goal: '', created_at: created(-60), consent_at: created(-60), consent_version: '2026-10-27' },
-      { id: 'u-ana', full_name: 'Ana Beatriz Souza', phone: '(11) 90000-1001', role: 'student', level: 'B1 · Intermediário', goal: 'Entrevista de emprego em inglês', created_at: created(-45), consent_at: created(-45), consent_version: '2026-10-27' },
-      { id: 'u-lucas', full_name: 'Lucas Ferreira', phone: '(21) 90000-2002', role: 'student', level: 'A2 · Básico', goal: 'Viagem para a Espanha', created_at: created(-40), consent_at: created(-40), consent_version: '2026-10-27' },
-      { id: 'u-carla', full_name: 'Carla Mendes', phone: '(11) 90000-3003', role: 'student', level: 'C1 · Avançado', goal: 'Manter a fluência e treinar conversação', created_at: created(-33), consent_at: created(-33), consent_version: '2026-10-27' },
-      { id: 'u-joao', full_name: 'João Pedro Lima', phone: '(31) 90000-4004', role: 'student', level: 'A1 · Iniciante', goal: 'Começar do zero', created_at: created(-20), consent_at: created(-20), consent_version: '2026-10-27' },
-      { id: 'u-mari', full_name: 'Mariana Costa', phone: '(11) 90000-5005', role: 'student', level: 'B2 · Intermediário avançado', goal: 'Prova de proficiência (DELE B2)', created_at: created(-12), consent_at: created(-12), consent_version: '2026-10-27' },
-      { id: 'u-rafa', full_name: 'Rafael Oliveira', phone: '(41) 90000-6006', role: 'student', level: 'Não sei meu nível', goal: '', created_at: created(-3), consent_at: created(-3), consent_version: '2026-10-27' },
+      { id: 'u-ana', full_name: 'Ana Beatriz Souza', phone: '(11) 90000-1001', role: 'student', level: tr('B1 · Intermediário', 'B1 · Intermediate'), goal: tr('Entrevista de emprego em inglês', 'Job interview in English'), created_at: created(-45), consent_at: created(-45), consent_version: '2026-10-27' },
+      { id: 'u-lucas', full_name: 'Lucas Ferreira', phone: '(21) 90000-2002', role: 'student', level: tr('A2 · Básico', 'A2 · Elementary'), goal: tr('Viagem para a Espanha', 'Trip to Spain'), created_at: created(-40), consent_at: created(-40), consent_version: '2026-10-27' },
+      { id: 'u-carla', full_name: 'Carla Mendes', phone: '(11) 90000-3003', role: 'student', level: tr('C1 · Avançado', 'C1 · Advanced'), goal: tr('Manter a fluência e treinar conversação', 'Keep fluency up and practice conversation'), created_at: created(-33), consent_at: created(-33), consent_version: '2026-10-27' },
+      { id: 'u-joao', full_name: 'João Pedro Lima', phone: '(31) 90000-4004', role: 'student', level: tr('A1 · Iniciante', 'A1 · Beginner'), goal: tr('Começar do zero', 'Start from scratch'), created_at: created(-20), consent_at: created(-20), consent_version: '2026-10-27' },
+      { id: 'u-mari', full_name: 'Mariana Costa', phone: '(11) 90000-5005', role: 'student', level: tr('B2 · Intermediário avançado', 'B2 · Upper intermediate'), goal: tr('Prova de proficiência (DELE B2)', 'Proficiency exam (DELE B2)'), created_at: created(-12), consent_at: created(-12), consent_version: '2026-10-27' },
+      { id: 'u-rafa', full_name: 'Rafael Oliveira', phone: '(41) 90000-6006', role: 'student', level: tr('Não sei meu nível', "I don't know my level"), goal: '', created_at: created(-3), consent_at: created(-3), consent_version: '2026-10-27' },
     ];
     let n = 0;
     const bk = (student, type, lang, off, hhmm, status, note) => {
@@ -48,23 +59,23 @@
       bk('u-lucas', 't-exp', 'es', -18, '09:00', 'concluida'), bk('u-lucas', 't-ind', 'es', -11, '09:00', 'concluida'), bk('u-lucas', 't-ind', 'es', -4, '09:00', 'faltou'),
       bk('u-carla', 't-conv', 'en', -16, '08:00', 'concluida'), bk('u-carla', 't-conv', 'en', -9, '08:00', 'concluida'), bk('u-carla', 't-conv', 'en', -2, '08:00', 'concluida'),
       bk('u-joao', 't-exp', 'en', -10, '18:00', 'concluida'), bk('u-joao', 't-ind', 'en', -6, '18:00', 'cancelada'),
-      bk('u-mari', 't-exp', 'es', -8, '10:00', 'concluida'), bk('u-mari', 't-ind', 'es', -1, '20:00', 'confirmada', 'Quero focar na parte oral da prova.'),
-      bk('u-ana', 't-ind', 'en', d1, '19:00', 'confirmada', 'Podemos simular a entrevista?'),
+      bk('u-mari', 't-exp', 'es', -8, '10:00', 'concluida'), bk('u-mari', 't-ind', 'es', -1, '20:00', 'confirmada', tr('Quero focar na parte oral da prova.', 'I want to focus on the speaking part of the exam.')),
+      bk('u-ana', 't-ind', 'en', d1, '19:00', 'confirmada', tr('Podemos simular a entrevista?', 'Can we do a mock interview?')),
       bk('u-carla', 't-conv', 'en', d1, '08:00', 'confirmada'),
       bk('u-mari', 't-ind', 'es', d2, '20:00', 'confirmada'),
       bk('u-lucas', 't-ind', 'es', d2, '09:00', 'confirmada'),
-      bk('u-rafa', 't-exp', 'en', d3, '18:00', 'pendente', 'Nunca fiz aula online, tudo bem?'),
+      bk('u-rafa', 't-exp', 'en', d3, '18:00', 'pendente', tr('Nunca fiz aula online, tudo bem?', "I've never had an online lesson, is that OK?")),
       bk('u-joao', 't-ind', 'en', d3, '10:00', 'confirmada'),
       bk('u-ana', 't-ind', 'en', d4, '19:00', 'confirmada'),
     ];
     const payments = [
-      { id: 'p1', student_id: 'u-ana', booking_id: null, amount: 360, method: 'pix', paid_on: day(-22), note: 'Pacote de 4 aulas', created_at: created(-22) },
+      { id: 'p1', student_id: 'u-ana', booking_id: null, amount: 360, method: 'pix', paid_on: day(-22), note: tr('Pacote de 4 aulas', '4-lesson package'), created_at: created(-22) },
       { id: 'p2', student_id: 'u-lucas', booking_id: 'b5', amount: 90, method: 'pix', paid_on: day(-11), note: '', created_at: created(-11) },
-      { id: 'p3', student_id: 'u-carla', booking_id: null, amount: 150, method: 'transferencia', paid_on: day(-16), note: '3 aulas de conversação', created_at: created(-16) },
+      { id: 'p3', student_id: 'u-carla', booking_id: null, amount: 150, method: 'transferencia', paid_on: day(-16), note: tr('3 aulas de conversação', '3 conversation lessons'), created_at: created(-16) },
       { id: 'p4', student_id: 'u-joao', booking_id: null, amount: 90, method: 'dinheiro', paid_on: day(-6), note: '', created_at: created(-6) },
     ];
-    const student_notes = [{ student_id: 'u-ana', notes: 'Bom vocabulário técnico. Revisar present perfect e pronúncia do "th". Próxima aula: simulação de entrevista.', updated_at: created(-7) }];
-    const settings = [{ id: 1, teacher_name: 'Prof. Marcelo', tagline: 'Aulas online de inglês e espanhol, para todas as idades e níveis.', bio: 'Aulas ao vivo por videochamada, com material próprio e foco em conversação. Antes de começar, faço uma aula experimental para entender seu nível e seu objetivo.', whatsapp: '+55 11 90000-0000', pix_key: 'pix-de-exemplo@exemplo.com', notice_hours: 12, days_ahead: 21, auto_confirm: true }];
+    const student_notes = [{ student_id: 'u-ana', notes: tr('Bom vocabulário técnico. Revisar present perfect e pronúncia do "th". Próxima aula: simulação de entrevista.', 'Good technical vocabulary. Review the present perfect and the "th" sound. Next lesson: mock interview.'), updated_at: created(-7) }];
+    const settings = [{ id: 1, teacher_name: 'Prof. Marcelo', tagline: tr('Aulas online de inglês e espanhol, para todas as idades e níveis.', 'Online English and Spanish lessons for all ages and levels.'), bio: tr('Aulas ao vivo por videochamada, com material próprio e foco em conversação. Antes de começar, faço uma aula experimental para entender seu nível e seu objetivo.', 'Live lessons over video call, with my own materials and a focus on conversation. Before we start, I run a trial lesson to understand your level and your goals.'), whatsapp: '+55 11 90000-0000', pix_key: tr('pix-de-exemplo@exemplo.com', 'pix-example@example.com'), notice_hours: 12, days_ahead: 21, auto_confirm: true }];
     return { settings, lesson_types, availability, blocked_days: [{ day: day(weekday(12)) }], profiles, bookings, payments, student_notes };
   }
 
@@ -203,7 +214,7 @@
           signUp({ email, options }) {
             const d = (options && options.data) || {};
             const id = newId('u-');
-            db.profiles.push({ id, email, full_name: d.full_name || 'Novo aluno', phone: d.phone || '', role: 'student', level: '', goal: '', created_at: new Date().toISOString(), consent_at: d.consent_version ? new Date().toISOString() : null, consent_version: d.consent_version || '' });
+            db.profiles.push({ id, email, full_name: d.full_name || tr('Novo aluno', 'New student'), phone: d.phone || '', role: 'student', level: '', goal: '', created_at: new Date().toISOString(), consent_at: d.consent_version ? new Date().toISOString() : null, consent_version: d.consent_version || '' });
             save();
             go(id, (JSON.parse(store.get('book') || '{}').time ? '#/' : '#/minhas-aulas'));
             return new Promise(() => {});
@@ -221,10 +232,20 @@
     if (!bar) return;
     const current = !uid ? 'visitante' : isTeacher() ? 'professor' : 'aluno';
     bar.querySelectorAll('[data-demo-role]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demoRole === current)));
+    bar.querySelectorAll('[data-demo-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.demoLang === lang)));
+    // textos fixos da página: o inglês fica em data-en
+    if (EN) {
+      document.querySelectorAll('[data-en]').forEach((el) => { el.innerHTML = el.dataset.en; });
+      document.querySelectorAll('[data-en-label]').forEach((el) => el.setAttribute('aria-label', el.dataset.enLabel));
+      document.title = 'English and Spanish Lessons · Demo';
+    }
     bar.addEventListener('click', (e) => {
       const b = e.target.closest('button');
       if (!b) return;
-      if (b.dataset.demoRole) {
+      if (b.dataset.demoLang) {
+        if (b.dataset.demoLang === lang) return;
+        location.href = location.pathname + '?lang=' + b.dataset.demoLang + (location.hash || '#/');
+      } else if (b.dataset.demoRole) {
         const r = b.dataset.demoRole;
         go(ROLES[r], r === 'professor' ? '#/professor/agenda' : r === 'aluno' ? '#/minhas-aulas' : '#/');
       } else if (b.dataset.demoReset !== undefined) {

@@ -4,7 +4,9 @@
 
 Site de agendamento e gestão para um professor particular de inglês e espanhol. O aluno escolhe idioma, tipo de aula, dia e horário e confirma em poucos cliques. O professor acompanha agenda, alunos e financeiro num painel próprio.
 
-Esta é uma **versão de demonstração com dados fictícios**. Os dados ficam só no seu navegador e somem ao fechar a aba. Use a faixa no topo para ver o site como **visitante**, **aluno** ou **professor**.
+Esta é uma **versão de demonstração com dados fictícios**. Os dados ficam só no seu navegador e somem ao fechar a aba. Use a faixa no topo para ver o site como **visitante**, **aluno** ou **professor** e para trocar entre **português e inglês**.
+
+**English version:** https://melissalopesm.github.io/aulas-marcelo-demo/?lang=en (a demo of a lesson-booking site for an English and Spanish teacher, with a student area and a teacher dashboard; fictional data).
 
 ![Página inicial](capa.png)
 
@@ -19,6 +21,6 @@ Esta é uma **versão de demonstração com dados fictícios**. Os dados ficam s
 - **Hospedagem:** Cloudflare Pages, com cabeçalhos de segurança e um Worker diário para o banco gratuito não pausar.
 - **LGPD:** política em linguagem simples, aceite registrado no cadastro, download e exclusão dos dados pelo próprio aluno.
 
-Nesta demonstração, `demo.js` substitui o Supabase por um banco falso no navegador, com a mesma interface de consultas. O `app.js` é o mesmo da versão real.
+Nesta demonstração, `demo.js` substitui o Supabase por um banco falso no navegador, com a mesma interface de consultas, e escolhe o idioma (`?lang=en` ou `?lang=pt` no endereço). O `app.js` é o da versão real, com os textos em português e inglês.
 
 Projeto de [Melissa Lopes](https://melissalopesm.github.io/), desenvolvido com apoio de IA (Claude Code).

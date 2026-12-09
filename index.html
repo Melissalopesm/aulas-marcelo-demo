@@ -21,17 +21,20 @@
     .demo-bar button { border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); background: transparent; color: var(--bg); border-radius: 999px; padding: 4px 12px; font-weight: 600; cursor: pointer; }
     .demo-bar button[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); }
     .demo-bar .reset { border-style: dashed; }
+    .demo-bar .langs { display: inline-flex; gap: 4px; margin-left: 6px; }
+    .demo-bar .langs button { padding: 4px 9px; }
   </style>
 </head>
 <body>
-  <div class="demo-bar" id="demo-bar" role="region" aria-label="Demonstração">
+  <div class="demo-bar" id="demo-bar" role="region" aria-label="Demonstração" data-en-label="Demo">
     <div class="wrap">
-      <p><b>Demonstração</b> · dados fictícios, nada é enviado para servidor nenhum.</p>
-      <div class="roles"><span>Ver como:</span>
-        <button data-demo-role="visitante">Visitante</button>
-        <button data-demo-role="aluno">Aluno</button>
-        <button data-demo-role="professor">Professor</button>
-        <button class="reset" data-demo-reset>Recomeçar</button>
+      <p data-en="&lt;b&gt;Demo&lt;/b&gt; · fictional data, nothing is sent to any server."><b>Demonstração</b> · dados fictícios, nada é enviado para servidor nenhum.</p>
+      <div class="roles"><span data-en="View as:">Ver como:</span>
+        <button data-demo-role="visitante" data-en="Visitor">Visitante</button>
+        <button data-demo-role="aluno" data-en="Student">Aluno</button>
+        <button data-demo-role="professor" data-en="Teacher">Professor</button>
+        <button class="reset" data-demo-reset data-en="Restart">Recomeçar</button>
+        <span class="langs" role="group" aria-label="Idioma" data-en-label="Language"><button data-demo-lang="pt" lang="pt-BR">PT</button><button data-demo-lang="en" lang="en">EN</button></span>
       </div>
     </div>
   </div>
@@ -42,10 +45,10 @@
     </div>
   </header>
   <main id="view" class="wrap" aria-live="polite">
-    <p class="note">Carregando…</p>
+    <p class="note" data-en="Loading…">Carregando…</p>
   </main>
   <footer class="site-foot">
-    <div class="wrap"><span>Projeto de portfólio de <a href="https://melissalopesm.github.io/">Melissa Lopes</a></span><a href="#/privacidade">Política de Privacidade</a></div>
+    <div class="wrap"><span data-en="Portfolio project by &lt;a href=&quot;https://melissalopesm.github.io/&quot;&gt;Melissa Lopes&lt;/a&gt;">Projeto de portfólio de <a href="https://melissalopesm.github.io/">Melissa Lopes</a></span><a href="#/privacidade" data-en="Privacy Policy">Política de Privacidade</a></div>
   </footer>
   <div id="toast" class="toast" role="status" hidden></div>
   <script src="demo.js"></script>
