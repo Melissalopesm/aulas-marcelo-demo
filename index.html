@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Aulas de Inglês e Espanhol · Demonstração</title>
+  <meta name="description" content="Demonstração de um site de agendamento de aulas de inglês e espanhol, com área do aluno e painel do professor. Dados fictícios.">
+  <meta property="og:title" content="Aulas de Inglês e Espanhol · Demonstração">
+  <meta property="og:description" content="Agendamento online, área do aluno e painel do professor com agenda, alunos e financeiro.">
+  <meta property="og:image" content="https://melissalopesm.github.io/aulas-marcelo-demo/capa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .demo-bar { background: var(--ink); color: var(--bg); font-size: 14px; }
+    .demo-bar .wrap { display: flex; gap: 10px 16px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-block: 8px; }
+    .demo-bar p { margin: 0; }
+    .demo-bar b { color: var(--sun); }
+    .demo-bar .roles { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .demo-bar button { border: 1px solid color-mix(in srgb, var(--bg) 35%, transparent); background: transparent; color: var(--bg); border-radius: 999px; padding: 4px 12px; font-weight: 600; cursor: pointer; }
+    .demo-bar button[aria-pressed="true"] { background: var(--sun); border-color: var(--sun); color: var(--sun-ink); }
+    .demo-bar .reset { border-style: dashed; }
+  </style>
+</head>
+<body>
+  <div class="demo-bar" id="demo-bar" role="region" aria-label="Demonstração">
+    <div class="wrap">
+      <p><b>Demonstração</b> · dados fictícios, nada é enviado para servidor nenhum.</p>
+      <div class="roles"><span>Ver como:</span>
+        <button data-demo-role="visitante">Visitante</button>
+        <button data-demo-role="aluno">Aluno</button>
+        <button data-demo-role="professor">Professor</button>
+        <button class="reset" data-demo-reset>Recomeçar</button>
+      </div>
+    </div>
+  </div>
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#/"><span class="flag" aria-hidden="true"><i></i><i></i></span><span id="brand-name">English · Español</span></a>
+      <nav id="nav" aria-label="Principal"></nav>
+    </div>
+  </header>
+  <main id="view" class="wrap" aria-live="polite">
+    <p class="note">Carregando…</p>
+  </main>
+  <footer class="site-foot">
+    <div class="wrap"><span>Projeto de portfólio de <a href="https://melissalopesm.github.io/">Melissa Lopes</a></span><a href="#/privacidade">Política de Privacidade</a></div>
+  </footer>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script src="demo.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
